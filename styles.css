@@ -37,7 +37,7 @@ body { margin: 0; background: var(--paper); }
 }
 
 .theme-toggle:not([hidden]) { display: inline-grid; }
-.theme-toggle:hover { background-color: light-dark(#eceee6, #26322a); }
+.theme-toggle:is(:hover, :focus-visible) { background-color: light-dark(#eceee6, #26322a); }
 .theme-toggle .theme-icon { display: none; }
 .theme-toggle[data-appearance="light"] .theme-moon,
 .theme-toggle[data-appearance="dark"] .theme-sun { display: block; }
@@ -447,4 +447,153 @@ body { margin: 0; background: var(--paper); }
     outline: 2px solid currentColor;
     outline-offset: -3px;
   }
+}
+
+:root {
+  --motion-feedback: 150ms;
+  --motion-ui: 250ms;
+  --motion-page: 350ms;
+  --motion-ease: cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+#nazarian-portfolio .case-study-link { column-gap: 0.25em; }
+#nazarian-portfolio .project figure { overflow: clip; }
+
+.mobile-nav a[aria-current] {
+  position: relative;
+  background: none;
+  box-shadow: none;
+}
+
+.mobile-nav-indicator {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--accent);
+  pointer-events: none;
+}
+
+.mobile-nav a[aria-current]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--paper);
+  z-index: -1;
+}
+
+.mobile-nav a[aria-current] { isolation: isolate; }
+
+.contents a[aria-current="location"] {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+#ocean-story .contents a[aria-current="location"] { color: var(--ocean-accent); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  html:has(.contents) { scroll-behavior: smooth; }
+
+  :is(.masthead, .story-top) { view-transition-name: portfolio-header; }
+  .mobile-nav { view-transition-name: portfolio-mobile-nav; }
+  .mobile-nav-indicator { view-transition-name: portfolio-mobile-indicator; }
+
+  ::view-transition-group(*) {
+    animation-duration: var(--motion-page);
+    animation-timing-function: var(--motion-ease);
+  }
+
+  ::view-transition-old(root) {
+    animation: portfolio-page-out var(--motion-page) var(--motion-ease) both;
+  }
+
+  ::view-transition-new(root) {
+    animation: portfolio-page-in var(--motion-page) var(--motion-ease) both;
+  }
+
+  ::view-transition-group(portfolio-header),
+  ::view-transition-group(portfolio-mobile-nav) {
+    z-index: 1;
+    animation: none;
+  }
+
+  ::view-transition-group(portfolio-mobile-indicator) { z-index: 2; }
+
+  ::view-transition-old(portfolio-header),
+  ::view-transition-old(portfolio-mobile-nav),
+  ::view-transition-old(portfolio-mobile-indicator) { display: none; }
+
+  ::view-transition-new(portfolio-header),
+  ::view-transition-new(portfolio-mobile-nav),
+  ::view-transition-new(portfolio-mobile-indicator) { animation: none; }
+
+  .project,
+  .project img,
+  .case-arrow {
+    transition: transform var(--motion-ui) var(--motion-ease);
+  }
+
+  .project:focus-within { transform: translateY(-2px); }
+  .project:focus-within img { transform: scale(1.02); }
+  .case-study-link:focus-visible .case-arrow { transform: translateX(4px); }
+
+  a:not(.mobile-nav a) { position: relative; }
+
+  a:not(.mobile-nav a)::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: max(0px, calc((100% - 1.6em) / 2));
+    height: 1px;
+    background: currentColor;
+    pointer-events: none;
+    opacity: 0;
+    transform: scaleX(0.75);
+    transform-origin: left center;
+    transition: transform var(--motion-ui) var(--motion-ease),
+                opacity var(--motion-ui) var(--motion-ease);
+  }
+
+  a:not(.mobile-nav a):focus-visible { text-decoration-color: transparent; }
+  a:not(.mobile-nav a):focus-visible::after {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+
+  :is(button, summary, .mobile-nav a, .masthead a, .story-top a) {
+    transition: transform var(--motion-feedback) var(--motion-ease);
+  }
+
+  :is(button, summary, .mobile-nav a, .masthead a, .story-top a):active {
+    transform: scale(0.97);
+  }
+
+  .enter-on-scroll:not(:focus-within) {
+    animation: portfolio-section-in var(--motion-ui) var(--motion-ease) both;
+  }
+
+  @media (hover: hover) {
+    .project:hover { transform: translateY(-2px); }
+    .project:hover img { transform: scale(1.02); }
+    .case-study-link:hover .case-arrow { transform: translateX(4px); }
+    a:not(.mobile-nav a):hover { text-decoration-color: transparent; }
+    a:not(.mobile-nav a):hover::after {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+  }
+}
+
+@keyframes portfolio-page-out {
+  to { opacity: 0; transform: translateY(-4px); }
+}
+
+@keyframes portfolio-page-in {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+@keyframes portfolio-section-in {
+  from { opacity: 0.86; transform: translateY(5px); }
 }
