@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A product design case study about a Persian book club and digital reader.">
+  <title>Shiraze | Mohammad Hossein Nazarian</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="shiraze-story" aria-labelledby="shiraze-title">
+  <header class="story-top" id="shiraze-top">
+    <strong>Mohammad Hossein Nazarian</strong>
+    <a class="story-link" href="index.html#nazarian-work">← Back to work</a>
+  </header>
+
+  <article>
+    <header class="line lede">
+      <p class="eyebrow">Product design case study</p>
+      <h1 id="shiraze-title">Shiraze: A place to read together</h1>
+      <p class="dek">Designing a Persian reading app that brings books, group discussion, and a shared reading schedule into one place.</p>
+      <div class="author">
+        <img id="shiraze-author-image" alt="" src="assets/mohammad-hossein-nazarian.jpg" width="42" height="42">
+        <div><strong>Mohammad Hossein Nazarian</strong><small>Product Designer · Winter 2026</small></div>
+      </div>
+    </header>
+
+    <figure class="art">
+      <img id="shiraze-hero-image" src="assets/shiraze-cover.jpg" width="1200" height="800" alt="Phone mockup of Shiraze’s Persian reading room on orange cardstock and ivory paper">
+      <figcaption>Shiraze, a reading app designed for Aryana Ghalam Publications at Rahnema College.</figcaption>
+    </figure>
+
+    <div class="line">
+      <dl class="brief">
+        <div><dt>My role</dt><dd>Product designer</dd></div>
+        <div><dt>Team</dt><dd>4 designers</dd></div>
+        <div><dt>Timeline</dt><dd>13 weeks</dd></div>
+        <div><dt>Deliverable</dt><dd>Interactive Figma prototype</dd></div>
+      </dl>
+      <nav class="contents" aria-label="In this case study">
+        <a class="story-link" href="#shiraze-research">Research</a>
+        <a class="story-link" href="#shiraze-design">Design</a>
+        <a class="story-link" href="#shiraze-testing">Testing</a>
+        <a class="story-link" href="#shiraze-outcome">Outcome</a>
+      </nav>
+
+      <section class="copy" aria-labelledby="shiraze-challenge">
+        <h2 id="shiraze-challenge">What happens after someone buys a book?</h2>
+        <p>Aryana Ghalam, a publisher of business and management books, wanted to help readers get more out of the books they had already bought. A reader might get stuck on an idea, set the book aside, or finish it without a chance to discuss what they had read.</p>
+        <p class="question">How could we help readers keep going and make it easier to talk about the same book?</p>
+        <p>I worked in a four-person team from discovery through prototyping. I helped conduct the stakeholder and reader research, turned findings into design priorities with the team, and facilitated in-person usability sessions.</p>
+      </section>
+
+      <section class="copy" aria-labelledby="shiraze-research">
+        <h2 id="shiraze-research">Readers wanted company and structure</h2>
+        <p>We interviewed the publisher’s CEO to understand the business goal, spoke with Aryana Ghalam readers about their habits, and used a survey with 70 responses to help prioritize what we heard.</p>
+        <ul>
+          <li><strong>Confusion interrupted reading.</strong> Readers compared translations, reread passages, or went online for help. Some put the book down entirely.</li>
+          <li><strong>A group could help readers keep going.</strong> Hearing other interpretations was valuable, and reading alongside others gave people a reason to return to the book.</li>
+          <li><strong>Discussion needed facilitation.</strong> Readers described conversations drifting off-topic and feeling uncomfortable asking questions. They valued having someone guide the conversation.</li>
+        </ul>
+        <p>We distilled these needs into Arash, a persona who wants to learn through discussion and needs a regular pace to finish a book. His goals gave us a way to evaluate both the reading and group flows.</p>
+      </section>
+
+      <section class="copy" aria-labelledby="shiraze-design">
+        <h2 id="shiraze-design">Give each book a room</h2>
+        <p>We made the <strong>Book Room</strong> the center of the experience. Readers could find a room for a book, see its schedule and facilitator, join a session, and open the text from the room. The e-book library gave them another way to enter that same reading experience on their own.</p>
+        <p>We sketched alternatives and used low-fidelity wireframes to place discovery, room activities, and the reader before refining the visual design.</p>
+        <figure class="comparison">
+          <img src="assets/shiraze-wireframes.jpg" loading="lazy" decoding="async" width="760" height="472" alt="Low-fidelity Persian wireframes for discovery, reading rooms, and chat">
+          <figcaption>Early wireframes explored the structure of the room and how readers would find it.</figcaption>
+        </figure>
+        <p>Inside each room, we gave different activities their own space. The overview held the schedule and members, shared notes linked back to pages, and events supported online and in-person meetups. Chat offered a general conversation and a separate space for discussion tied to a specific chapter and page.</p>
+        <figure class="comparison">
+          <img src="assets/shiraze-reading-room.jpg" loading="lazy" decoding="async" width="760" height="488" alt="Four Shiraze Room screens showing chat, events, shared notes, and the room overview">
+          <figcaption>The four sections of a Book Room in the high-fidelity prototype.</figcaption>
+        </figure>
+        <p>The visual design paired Aryana Ghalam’s orange with a paper-toned background and the Abar typeface. Inside the reader, users could choose a typeface for the book text.</p>
+      </section>
+
+      <section class="copy" aria-labelledby="shiraze-testing">
+        <h2 id="shiraze-testing">Five sessions, three changes</h2>
+        <p>We ran moderated, in-person usability sessions with five participants and gave each participant three tasks in the Book Room. Here’s what changed in the prototype.</p>
+
+        <h3>Make event creation easier to find</h3>
+        <p>Participants missed the small create-event icon and had trouble telling online and in-person sessions apart. We replaced the icon with a larger, labeled action and made the two event types easier to distinguish visually.</p>
+        <figure class="comparison">
+          <img src="assets/shiraze-event-creation.jpg" loading="lazy" decoding="async" width="760" height="610" alt="Before and after event screens, with the original small plus replaced by a full-width labeled action">
+          <figcaption>Before and after the event creation update.</figcaption>
+        </figure>
+
+        <h3>Explain when to use each chat</h3>
+        <p>Participants couldn’t tell what belonged in public chat versus the book-focused discussion. We added a hint on the chat screen that pointed readers to the book-focused space for discussion about the text.</p>
+        <figure class="comparison">
+          <img src="assets/shiraze-chat-guidance.jpg" loading="lazy" decoding="async" width="760" height="610" alt="Before and after chat screens, with guidance added under the chat choices">
+          <figcaption>The updated chat screen explains the difference at the point of choice.</figcaption>
+        </figure>
+
+        <h3>Give readers a way back to the room</h3>
+        <p>The original prototype let readers open the book from a room, but the return path was missing. We added a route back so readers could rejoin the discussion from the reader.</p>
+        <figure class="comparison">
+          <img src="assets/shiraze-reader-return.jpg" loading="lazy" decoding="async" width="760" height="620" alt="Before and after reader screens, with an active session bar at the bottom of the revised reader">
+          <figcaption>The revised reader keeps the active group session accessible.</figcaption>
+        </figure>
+      </section>
+
+      <section class="copy" aria-labelledby="shiraze-outcome">
+        <h2 id="shiraze-outcome">A prototype for the whole reading loop</h2>
+        <p>We delivered an interactive Figma prototype that connected finding a book, joining its room, reading, and returning to the group. The tests led to three concrete revisions. The next question is whether readers return across several weeks and use the room to keep up with a book.</p>
+      </section>
+      <p class="credits">Designed with Heidar Ghaffari, Erfan Tavasoli, and Ghazaleh Ebrahimi. Mentored by HamidReza Nejati at Rahnema College.</p>
+    </div>
+  </article>
+  <footer class="story-bottom line">
+    <a class="story-link" href="index.html#nazarian-work">← Back to work</a>
+    <a class="story-link" href="#shiraze-top">Back to top ↑</a>
+  </footer>
+</main>
+</body>
+</html>

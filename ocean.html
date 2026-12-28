@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A case study on the theming architecture behind a shared, multi-brand design system.">
+  <title>Ocean AI Design System | Mohammad Hossein Nazarian</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="ocean-story" aria-labelledby="ocean-title">
+  <header class="story-top" id="ocean-top">
+    <strong>Mohammad Hossein Nazarian</strong>
+    <a class="story-link" href="index.html#nazarian-work">← Back to work</a>
+  </header>
+
+  <article>
+    <header class="line lede">
+      <p class="eyebrow">Design system case study</p>
+      <h1 id="ocean-title">One design system for products with different identities</h1>
+      <p class="dek">How I designed Ocean’s theming architecture so teams can change brand, appearance, and corner style while keeping a shared component library.</p>
+      <div class="author">
+        <img id="ocean-author-image" alt="" src="assets/mohammad-hossein-nazarian.jpg" width="42" height="42">
+        <div><strong>Mohammad Hossein Nazarian</strong><small>Product Designer · Ocean AI</small></div>
+      </div>
+    </header>
+
+    <figure class="art">
+      <img id="ocean-hero-image" src="assets/ocean-cover.jpg" width="1200" height="800" alt="Two paper component specimens in light ivory and dark navy with blue accents">
+      <figcaption>The same component shapes in two appearances.</figcaption>
+    </figure>
+
+    <div class="line">
+      <dl class="brief">
+        <div><dt>My role</dt><dd>Theming architecture</dd></div>
+        <div><dt>Design team</dt><dd>Two designers</dd></div>
+        <div><dt>Implementation</dt><dd>Front-end team · Storybook</dd></div>
+      </dl>
+      <nav class="contents" aria-label="In this case study">
+        <a class="story-link" href="#ocean-tokens">Tokens</a>
+        <a class="story-link" href="#ocean-components">Components</a>
+        <a class="story-link" href="#ocean-handoff">Handoff</a>
+        <a class="story-link" href="#ocean-outcome">Outcome</a>
+      </nav>
+
+      <section class="copy" aria-labelledby="ocean-problem">
+        <h2 id="ocean-problem">What should a second product be able to change?</h2>
+        <p>A library built around one product can quietly bake its color palette and visual character into every component. The cost shows up when a second product needs a different identity. A primary button still performs the same job, but a tightly coupled library makes that color change a component-by-component task.</p>
+        <p>I co-designed Ocean’s library with another designer and led the theming architecture. I wanted designers to be able to change a product’s identity at the frame level while preserving the components’ roles and behavior.</p>
+      </section>
+
+      <section class="copy" aria-labelledby="ocean-tokens">
+        <h2 id="ocean-tokens">Give the palette, brand, and interface separate jobs</h2>
+        <p><strong>Color Primitives</strong> holds raw ramps, including Ocean’s blue and Hiva’s palette. <strong>Brand color</strong> maps those ramps to brand steps such as <code>Brand/600</code>. <strong>Semantic colors</strong> gives colors their interface roles across backgrounds, text, borders, foregrounds, and effects.</p>
+        <p>The main action fill shows how the layers work. <code>Background/bg-brand-solid</code> points to the same brand slot in all three appearance modes. The brand mode determines which raw color that slot resolves to.</p>
+        <ol class="token-path" aria-label="Alias path from semantic role to raw color">
+          <li><strong>Semantic role</strong><code>bg-brand-solid</code></li>
+          <li><strong>Brand slot</strong><code>Brand/600</code></li>
+          <li><strong>Primitive color</strong><div><span class="swatch ocean-swatch" aria-hidden="true"></span>Ocean #1F5BFF</div><div><span class="swatch hiva-swatch" aria-hidden="true"></span>Hiva #615FFF</div></li>
+        </ol>
+        <p>Appearance is a separate choice. The primary surface uses White in <strong>Light</strong>, Neutral/950 in <strong>Dark</strong>, and Slate/950 in <strong>Ocean Dark</strong>. The matching mode in <strong>Color Utility</strong> keeps alpha values and supporting palettes synchronized for elements like tags and charts.</p>
+        <p>I used the same role-based approach for shape. A button or input can share <code>radius/control</code>, which resolves to 8 px in Formal, 12 px in Modern, and a pill in Friendly. Cards and overlays have their own radius roles so a style change can preserve the relationship between controls and the surfaces around them.</p>
+        <figure class="comparison">
+          <img src="assets/ocean-radius-modes.jpg" loading="lazy" decoding="async" width="844" height="580" alt="Ocean components in Formal, Modern, and Friendly radius modes, including a focused button, input, card, and modal">
+          <figcaption>The same library instances inherit three different corner treatments.</figcaption>
+        </figure>
+      </section>
+
+      <section class="copy" aria-labelledby="ocean-components">
+        <h2 id="ocean-components">Put the rules to work in real layouts</h2>
+        <p>The foundations give components shared values for type, spacing, borders, shadows, and icon sizing. The typography collection provides separate line-height values for English and Persian. The library uses Roboto for English and Yekan Bakh FaNum for Persian.</p>
+        <p>Direction is a component property wherever the layout needs it. Switching to Persian reverses the order of directional elements, aligns the text to the right, and swaps the relevant arrows. Numeric sequences such as one-time codes keep their left-to-right order. The login and OTP examples exercise these choices across desktop, tablet, and mobile.</p>
+      </section>
+    </div>
+
+    <figure class="art">
+      <div class="auth-examples">
+        <img src="assets/ocean-auth-english.png" loading="lazy" decoding="async" width="960" height="600" alt="Ocean desktop login block in English and Light appearance">
+        <img src="assets/ocean-auth-persian.png" loading="lazy" decoding="async" width="960" height="600" alt="Ocean desktop login block in Persian and Dark appearance, with mirrored layout">
+      </div>
+      <figcaption>Two desktop Auth Flow examples from Figma. Left: English in Light. Right: Persian in Dark.</figcaption>
+    </figure>
+
+    <div class="line">
+      <section class="copy" aria-label="Component behavior and composition">
+        <p>Shared sizes also matter at the point of composition. The medium button and the interactive container inside the medium text field both measure 40 px in Figma. The field’s label and helper row sit outside that control height. This lets a button and an input line up in a toolbar without forcing the two components to share the same outer bounds.</p>
+        <p>The sample blocks exercise different parts of the library. Auth Flow uses fields and OTP states. The Dashboard page brings navigation, data, and checkout into larger layouts. Landing applies the library to a product listing. The Table page goes further with a prototype for page size and row visibility, alongside selection, bulk actions, filters, and empty states.</p>
+      </section>
+
+      <section class="copy" aria-labelledby="ocean-handoff">
+        <h2 id="ocean-handoff">Document the behavior alongside the component</h2>
+        <p>Getting Started covers library setup, naming, and mode selection. The release page records checks for token inheritance, color contrast, language direction, layout, and component states. The component pages also include previews and MCP-oriented documentation so an agent can use the same token roles, variant properties, and update conventions as a designer.</p>
+        <p>Part of the release work was making interactive states visible in context. The button QA frame compares focus rings across radius modes, so the geometry of the ring can be checked against the shape of the control.</p>
+        <figure class="comparison">
+          <img src="assets/ocean-focus-rings.png" loading="lazy" decoding="async" width="807" height="314" alt="Focus-ring comparison for large and extra-large buttons in Formal, Modern, and Friendly radius modes">
+          <figcaption>Button focus-ring QA in the Figma file.</figcaption>
+        </figure>
+      </section>
+
+      <section class="copy" aria-labelledby="ocean-outcome">
+        <h2 id="ocean-outcome">The library is in use on an HR product</h2>
+        <p>The front-end team implemented the design system in Storybook, and it’s being used to build an HR product. The system’s next test is a wider range of product needs. In my write-up, I described using it on real products before publishing to Figma Community, so those projects can expose the gaps in the library.</p>
+      </section>
+
+      <details class="file-map">
+        <summary>What’s in the Figma file</summary>
+        <p><strong>Documentation.</strong> Cover, Getting Started, Changelog &amp; Release, MCP Documentation.</p>
+        <p><strong>Foundations.</strong> Colors, Typography, Spacing, Radius, Shadows, Icons, Logo &amp; Branding.</p>
+        <p><strong>Components.</strong> Avatar, Badge, Breadcrumb, Buttons, Calendar &amp; DateTime, Card, Charts, Chips, Divider, Dropdown, Empty State, Inputs, List, Loading, Modal, Navigation, Overlay &amp; Feedback, Pagination, Progress, Radio &amp; Checkbox, Slider, Stepper, Switch, Table, Tabs, Tags, Timeline &amp; Activity Feed, Toasts, Tooltip.</p>
+        <p><strong>Blocks.</strong> Auth Flow, Dashboard, Landing.</p>
+        <p><strong>Variable collections.</strong> Primitives, Typography, Semantic colors, Color Primitives, Color Utility, Brand color, Radius, and Table prototype / Row count.</p>
+      </details>
+
+      <nav class="sources" aria-label="Project sources">
+        <a class="story-link" href="https://www.figma.com/design/f7l5YlNecZZeFrfws45KP7/Ocean-DS-v2.0" target="_blank" rel="noopener noreferrer">Explore the Figma library ↗</a>
+        <a class="story-link" href="https://medium.com/@mh.nazarian/i-built-one-design-system-for-many-products-heres-how-i-thought-about-it-fdb6385df108" target="_blank" rel="noopener noreferrer">Read my architecture write-up ↗</a>
+      </nav>
+    </div>
+  </article>
+  <footer class="story-bottom line">
+    <a class="story-link" href="index.html#nazarian-work">← Back to work</a>
+    <a class="story-link" href="#ocean-top">Back to top ↑</a>
+  </footer>
+</main>
+</body>
+</html>
