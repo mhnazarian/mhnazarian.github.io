@@ -5,16 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Email, phone, LinkedIn, and Medium for Mohammad Hossein Nazarian.">
   <title>Contact | Mohammad Hossein Nazarian</title>
+  <meta name="color-scheme" content="light dark">
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <main id="contact-page" aria-labelledby="contact-title">
   <header class="masthead" id="contact-top">
     <strong>Mohammad Hossein Nazarian</strong>
-    <nav aria-label="Portfolio navigation">
+    <nav class="header-controls" aria-label="Portfolio navigation">
       <a href="index.html#nazarian-work">Work</a>
       <a href="about.html">About</a>
       <a href="#contact-top" aria-current="page">Contact</a>
+      <select class="theme-select" aria-label="Color theme" hidden>
+        <option value="system">System theme</option>
+        <option value="light">Light mode</option>
+        <option value="dark">Dark mode</option>
+      </select>
     </nav>
   </header>
 

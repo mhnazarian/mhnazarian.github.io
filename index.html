@@ -5,16 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Product design portfolio of Mohammad Hossein Nazarian, featuring Ocean AI Design System and Shiraze.">
   <title>Mohammad Hossein Nazarian | Product Designer</title>
+  <meta name="color-scheme" content="light dark">
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <main id="nazarian-portfolio" aria-label="Portfolio homepage">
   <header class="masthead">
     <strong>Mohammad Hossein Nazarian</strong>
-    <nav aria-label="Portfolio navigation">
+    <nav class="header-controls" aria-label="Portfolio navigation">
       <a href="#nazarian-work">Work</a>
       <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
+      <select class="theme-select" aria-label="Color theme" hidden>
+        <option value="system">System theme</option>
+        <option value="light">Light mode</option>
+        <option value="dark">Dark mode</option>
+      </select>
     </nav>
   </header>
 

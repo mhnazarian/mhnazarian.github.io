@@ -5,13 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A case study on the theming architecture behind a shared, multi-brand design system.">
   <title>Ocean AI Design System | Mohammad Hossein Nazarian</title>
+  <meta name="color-scheme" content="light dark">
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <main id="ocean-story" aria-labelledby="ocean-title">
   <header class="story-top" id="ocean-top">
     <strong>Mohammad Hossein Nazarian</strong>
-    <a class="story-link" href="index.html#nazarian-work">← Back to work</a>
+    <div class="header-controls">
+      <a class="story-link" href="index.html#nazarian-work">← Back to work</a>
+      <select class="theme-select" aria-label="Color theme" hidden>
+        <option value="system">System theme</option>
+        <option value="light">Light mode</option>
+        <option value="dark">Dark mode</option>
+      </select>
+    </div>
   </header>
 
   <article>
