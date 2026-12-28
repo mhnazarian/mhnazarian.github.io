@@ -1,16 +1,14 @@
 (() => {
   const storageKey = "portfolio-theme";
   const root = document.documentElement;
-  const choices = ["system", "light", "dark"];
+  const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
 
   function applyTheme(value) {
-    const theme = choices.includes(value) ? value : "system";
-    if (theme === "system") {
-      delete root.dataset.theme;
-    } else {
-      root.dataset.theme = theme;
+    if (value === "light" || value === "dark") {
+      root.dataset.theme = value;
+      return;
     }
-    return theme;
+    delete root.dataset.theme;
   }
 
   let savedTheme;
@@ -19,14 +17,29 @@
   } catch {
     // The system preference still works when storage is unavailable.
   }
-  const initialTheme = applyTheme(savedTheme);
+  applyTheme(savedTheme);
 
   document.addEventListener("DOMContentLoaded", () => {
-    const select = document.querySelector(".theme-select");
-    select.value = initialTheme;
-    select.hidden = false;
-    select.addEventListener("change", () => {
-      const theme = applyTheme(select.value);
+    const button = document.querySelector(".theme-toggle");
+
+    function appearance() {
+      return root.dataset.theme ?? (systemDark.matches ? "dark" : "light");
+    }
+
+    function updateButton() {
+      const current = appearance();
+      const label = current === "dark" ? "Switch to light mode" : "Switch to dark mode";
+      button.dataset.appearance = current;
+      button.setAttribute("aria-label", label);
+      button.title = label;
+    }
+
+    updateButton();
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      const theme = appearance() === "dark" ? "light" : "dark";
+      applyTheme(theme);
+      updateButton();
       try {
         localStorage.setItem(storageKey, theme);
       } catch {
@@ -36,8 +49,10 @@
 
     window.addEventListener("storage", (event) => {
       if (event.key === storageKey || event.key === null) {
-        select.value = applyTheme(event.newValue);
+        applyTheme(event.newValue);
+        updateButton();
       }
     });
+    systemDark.addEventListener("change", updateButton);
   });
 })();

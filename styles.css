@@ -22,18 +22,25 @@ body { margin: 0; background: var(--paper); }
   gap: 4px clamp(12px, 2.5vw, 20px);
 }
 
-.theme-select {
+.theme-toggle {
   box-sizing: border-box;
+  width: var(--control-height);
   height: var(--control-height);
-  padding-inline: 8px;
+  flex: none;
+  padding: 0;
   border: 1px solid var(--control-border);
-  border-radius: 6px;
+  border-radius: 50%;
   background-color: var(--paper);
   color: var(--ink);
-  font: inherit;
-  font-size: 13px;
-  font-weight: 600;
+  cursor: pointer;
+  place-items: center;
 }
+
+.theme-toggle:not([hidden]) { display: inline-grid; }
+.theme-toggle:hover { background-color: light-dark(#eceee6, #26322a); }
+.theme-toggle .theme-icon { display: none; }
+.theme-toggle[data-appearance="light"] .theme-moon,
+.theme-toggle[data-appearance="dark"] .theme-sun { display: block; }
 
 :is(#nazarian-portfolio, #about-page, #contact-page) {
   --serif: Georgia, "Times New Roman", serif;
