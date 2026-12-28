@@ -248,8 +248,8 @@ body { margin: 0; background: var(--paper); }
   border-radius: 50%;
   margin-inline-end: 5px;
 }
-#ocean-story .ocean-swatch { background-color: #1f5bff; }
-#ocean-story .hiva-swatch { background-color: #615fff; }
+#ocean-story .brand-1-swatch { background-color: #1f5bff; }
+#ocean-story .brand-2-swatch { background-color: #615fff; }
 #ocean-story .auth-examples {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
@@ -380,4 +380,71 @@ body { margin: 0; background: var(--paper); }
   }
   #about-page .bio img { justify-self: start; width: min(100%, 235px); }
   #contact-page .contact-row { padding-block: 12px 4px; }
+}
+
+.mobile-nav { display: none; }
+
+@media (width < 768px) {
+  :root {
+    --mobile-nav-inset: 12px;
+    --mobile-nav-link-height: 48px;
+    --mobile-nav-padding: 4px;
+    --mobile-nav-border: 1px;
+    --mobile-nav-bottom: calc(var(--mobile-nav-inset) + env(safe-area-inset-bottom, 0px));
+    --mobile-nav-clearance: calc(var(--mobile-nav-bottom) + var(--mobile-nav-link-height) + 2 * (var(--mobile-nav-padding) + var(--mobile-nav-border)) + var(--mobile-nav-inset));
+    scroll-padding-bottom: var(--mobile-nav-clearance);
+  }
+
+  body { padding-bottom: var(--mobile-nav-clearance); }
+  :is(#nazarian-portfolio, #about-page, #contact-page) .masthead .header-controls > a,
+  :is(#shiraze-story, #ocean-story) .story-top .header-controls > .story-link { display: none; }
+
+  .mobile-nav {
+    position: fixed;
+    z-index: 5;
+    inset-inline: max(16px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+    bottom: var(--mobile-nav-bottom);
+    width: min(280px, 100%);
+    max-width: calc(100% - 2 * max(16px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)));
+    box-sizing: border-box;
+    margin-inline: auto;
+    padding: var(--mobile-nav-padding);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    background: var(--paper);
+    border: var(--mobile-nav-border) solid var(--rule);
+    border-radius: 999px;
+    box-shadow: 0 4px 18px rgb(0 0 0 / 16%);
+    font: 600 13px/1.2 system-ui, sans-serif;
+  }
+
+  @supports (backdrop-filter: blur(1px)) {
+    .mobile-nav {
+      background: color-mix(in srgb, var(--paper) 80%, transparent);
+      backdrop-filter: blur(12px);
+    }
+  }
+
+  .mobile-nav a {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 3px;
+    min-height: var(--mobile-nav-link-height);
+    color: var(--ink);
+    text-decoration: none;
+    border-radius: 999px;
+  }
+
+  .mobile-nav a[aria-current] {
+    background: var(--paper);
+    color: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+
+  .mobile-nav a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -3px;
+  }
 }

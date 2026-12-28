@@ -7,7 +7,7 @@
   <title>Ocean AI Design System | Mohammad Hossein Nazarian</title>
   <meta name="color-scheme" content="light dark">
   <script src="theme.js?v=2"></script>
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 <main id="ocean-story" aria-labelledby="ocean-title">
@@ -64,12 +64,12 @@
 
       <section class="copy" aria-labelledby="ocean-tokens">
         <h2 id="ocean-tokens">Give the palette, brand, and interface separate jobs</h2>
-        <p><strong>Color Primitives</strong> holds raw ramps, including Ocean’s blue and Hiva’s palette. <strong>Brand color</strong> maps those ramps to brand steps such as <code>Brand/600</code>. <strong>Semantic colors</strong> gives colors their interface roles across backgrounds, text, borders, foregrounds, and effects.</p>
+        <p><strong>Color Primitives</strong> holds raw ramps, including the palettes of Brand 1 and Brand 2. <strong>Brand color</strong> maps those ramps to brand steps such as <code>Brand/600</code>. <strong>Semantic colors</strong> gives colors their interface roles across backgrounds, text, borders, foregrounds, and effects.</p>
         <p>The main action fill shows how the layers work. <code>Background/bg-brand-solid</code> points to the same brand slot in all three appearance modes. The brand mode determines which raw color that slot resolves to.</p>
         <ol class="token-path" aria-label="Alias path from semantic role to raw color">
           <li><strong>Semantic role</strong><code>bg-brand-solid</code></li>
           <li><strong>Brand slot</strong><code>Brand/600</code></li>
-          <li><strong>Primitive color</strong><div><span class="swatch ocean-swatch" aria-hidden="true"></span>Ocean #1F5BFF</div><div><span class="swatch hiva-swatch" aria-hidden="true"></span>Hiva #615FFF</div></li>
+          <li><strong>Primitive color</strong><div><span class="swatch brand-1-swatch" aria-hidden="true"></span>Brand 1 #1F5BFF</div><div><span class="swatch brand-2-swatch" aria-hidden="true"></span>Brand 2 #615FFF</div></li>
         </ol>
         <p>Appearance is a separate choice. The primary surface uses White in <strong>Light</strong>, Neutral/950 in <strong>Dark</strong>, and Slate/950 in <strong>Ocean Dark</strong>. The matching mode in <strong>Color Utility</strong> keeps alpha values and supporting palettes synchronized for elements like tags and charts.</p>
         <p>I used the same role-based approach for shape. A button or input can share <code>radius/control</code>, which resolves to 8 px in Formal, 12 px in Modern, and a pill in Friendly. Cards and overlays have their own radius roles so a style change can preserve the relationship between controls and the surfaces around them.</p>
@@ -112,7 +112,7 @@
 
       <section class="copy" aria-labelledby="ocean-outcome">
         <h2 id="ocean-outcome">The library is in use on an HR product</h2>
-        <p>The front-end team implemented the design system in Storybook, and it’s being used to build an HR product. The system’s next test is a wider range of product needs. In my write-up, I described using it on real products before publishing to Figma Community, so those projects can expose the gaps in the library.</p>
+        <p>The front-end team implemented the design system in Storybook, and it’s being used to build an HR product. The system’s next test is a wider range of product needs. Next, we want to test the system across a wider range of real products and close the gaps they expose before publishing it to Figma Community.</p>
       </section>
 
       <details class="file-map">
@@ -135,5 +135,26 @@
     <a class="story-link" href="#ocean-top">Back to top ↑</a>
   </footer>
 </main>
+
+<nav class="mobile-nav" aria-label="Portfolio navigation">
+  <a href="index.html#nazarian-work" aria-current="true">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>
+    </svg>
+    <span>Work</span>
+  </a>
+  <a href="about.html">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>
+    </svg>
+    <span>About</span>
+  </a>
+  <a href="contact.html">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>
+    </svg>
+    <span>Contact</span>
+  </a>
+</nav>
 </body>
 </html>
