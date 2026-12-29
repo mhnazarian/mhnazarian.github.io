@@ -8,6 +8,8 @@
   --accent: light-dark(#934907, #f3b882);
   --ocean-accent: light-dark(#224a9b, #b0c6ff);
   --control-height: 44px;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 :root[data-theme="light"] { color-scheme: light; }
@@ -43,11 +45,11 @@ body { margin: 0; background: var(--paper); }
 .theme-toggle[data-appearance="dark"] .theme-sun { display: block; }
 
 :is(#nazarian-portfolio, #about-page, #contact-page) {
-  --serif: Georgia, "Times New Roman", serif;
+  --serif: var(--font-serif);
   --gutter: clamp(20px, 5vw, 58px);
   background: var(--paper);
   color: var(--ink);
-  font: 15px/1.6 system-ui, sans-serif;
+  font: 15px/1.6 var(--font-sans);
   padding-inline: var(--gutter);
 }
 :is(#nazarian-portfolio, #about-page, #contact-page) * { box-sizing: border-box; }
@@ -81,7 +83,7 @@ body { margin: 0; background: var(--paper); }
 :is(#nazarian-portfolio, #about-page, #contact-page) h1 {
   margin-block: 16px 21px;
   font: 400 clamp(38px, 7.3vw, 76px)/.99 var(--serif);
-  letter-spacing: -.065em;
+  letter-spacing: -.03em;
 }
 #nazarian-portfolio .intro > p:last-child { color: var(--soft); max-width: 46ch; }
 #nazarian-portfolio .work-heading {
@@ -99,7 +101,7 @@ body { margin: 0; background: var(--paper); }
 #nazarian-portfolio .project h3 {
   margin-block: 9px 10px;
   font: 400 clamp(29px, 4.2vw, 46px)/1.02 var(--serif);
-  letter-spacing: -.045em;
+  letter-spacing: -.025em;
 }
 #nazarian-portfolio .description { color: var(--soft); max-width: 37ch; }
 #nazarian-portfolio .detail { margin-top: 15px; font-size: 12px; font-weight: 650; }
@@ -118,7 +120,7 @@ body { margin: 0; background: var(--paper); }
 #nazarian-portfolio .about p { max-width: 48ch; margin-top: 12px; }
 #nazarian-portfolio .about .about-lead {
   font: 400 clamp(25px, 4vw, 38px)/1.14 var(--serif);
-  letter-spacing: -.035em;
+  letter-spacing: -.02em;
   max-width: 24ch;
 }
 #nazarian-portfolio .about .about-summary { color: var(--soft); }
@@ -142,7 +144,7 @@ body { margin: 0; background: var(--paper); }
   color: var(--ink);
   padding-inline: var(--gutter);
   padding-bottom: 32px;
-  font: 15px/1.6 system-ui, sans-serif;
+  font: 15px/1.6 var(--font-sans);
 }
 :is(#shiraze-story, #ocean-story) * { box-sizing: border-box; }
 :is(#shiraze-story, #ocean-story) a { color: inherit; }
@@ -176,13 +178,13 @@ body { margin: 0; background: var(--paper); }
   letter-spacing: .12em;
 }
 :is(#shiraze-story, #ocean-story) h1 {
-  font: 400 clamp(42px, 6.9vw, 80px)/.99 Georgia, serif;
-  letter-spacing: -.062em;
+  font: 400 clamp(42px, 6.9vw, 80px)/.99 var(--font-serif);
+  letter-spacing: -.03em;
   text-wrap: balance;
 }
 :is(#shiraze-story, #ocean-story) .dek {
   color: var(--soft);
-  font: 400 clamp(17px, 2.4vw, 22px)/1.45 system-ui, sans-serif;
+  font: 400 clamp(17px, 2.4vw, 22px)/1.45 var(--font-sans);
   max-width: 46ch;
   margin: 19px 0 24px;
 }
@@ -204,15 +206,15 @@ body { margin: 0; background: var(--paper); }
 :is(#shiraze-story, #ocean-story) dt { color: var(--soft); font-size: 12px; }
 :is(#shiraze-story, #ocean-story) dd { font-weight: 600; }
 :is(#shiraze-story, #ocean-story) .contents { display: flex; flex-wrap: wrap; gap: 0 16px; margin-block: 9px 36px; }
-:is(#shiraze-story, #ocean-story) .copy { font: 400 clamp(18px, 2.6vw, 21px)/1.65 Georgia, serif; }
+:is(#shiraze-story, #ocean-story) .copy { font: 400 clamp(18px, 2.6vw, 21px)/1.65 var(--font-serif); }
 :is(#shiraze-story, #ocean-story) .copy p { margin: 12px 0 20px; }
 :is(#shiraze-story, #ocean-story) h2 {
-  font: 400 clamp(32px, 4.7vw, 49px)/1.08 Georgia, serif;
-  letter-spacing: -.04em;
+  font: 400 clamp(32px, 4.7vw, 49px)/1.08 var(--font-serif);
+  letter-spacing: -.025em;
   margin-top: 52px;
   text-wrap: balance;
 }
-:is(#shiraze-story, #ocean-story) h3 { font: 700 17px/1.4 system-ui, sans-serif; margin-top: 27px; }
+:is(#shiraze-story, #ocean-story) h3 { font: 700 17px/1.4 var(--font-sans); margin-top: 27px; }
 :is(#shiraze-story, #ocean-story) li + li { margin-top: 8px; }
 :is(#shiraze-story, #ocean-story) .question {
   margin: 24px 0;
@@ -234,7 +236,7 @@ body { margin: 0; background: var(--paper); }
   background: var(--rule);
   margin: 24px 0 28px;
   list-style: none;
-  font: 14px/1.5 system-ui, sans-serif;
+  font: 14px/1.5 var(--font-sans);
 }
 #ocean-story .token-path li { background: var(--paper); margin: 0; padding: 16px; }
 #ocean-story .token-path strong, #ocean-story .token-path code { display: block; }
@@ -259,7 +261,7 @@ body { margin: 0; background: var(--paper); }
   border-block: 1px solid var(--rule);
   padding-block: 12px;
   margin-top: 40px;
-  font: 14px/1.65 system-ui, sans-serif;
+  font: 14px/1.65 var(--font-sans);
 }
 #ocean-story .file-map summary {
   display: list-item;
@@ -322,7 +324,7 @@ body { margin: 0; background: var(--paper); }
 }
 #about-page .resume-section > h2 {
   font: 400 clamp(27px, 3.9vw, 37px)/1.08 var(--serif);
-  letter-spacing: -.035em;
+  letter-spacing: -.02em;
 }
 #about-page .entry + .entry {
   margin-top: 23px;
@@ -416,7 +418,7 @@ body { margin: 0; background: var(--paper); }
     border: var(--mobile-nav-border) solid var(--rule);
     border-radius: 999px;
     box-shadow: 0 4px 18px rgb(0 0 0 / 16%);
-    font: 600 13px/1.2 system-ui, sans-serif;
+    font: 600 13px/1.2 var(--font-sans);
   }
 
   @supports (backdrop-filter: blur(1px)) {
