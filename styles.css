@@ -445,6 +445,17 @@ body { margin: 0; background: var(--paper); }
     box-shadow: inset 0 0 0 1px var(--accent);
   }
 
+  .mobile-nav a[aria-current] svg rect,
+  .mobile-nav a[aria-current] svg circle,
+  .mobile-nav a[aria-current][href*="about"] svg path {
+    fill: currentColor;
+  }
+
+  .mobile-nav a[aria-current][href*="contact"] svg path,
+  .mobile-nav a[aria-current][href*="work"] svg path.icon-seam {
+    stroke: var(--paper);
+  }
+
   .mobile-nav a:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: -3px;
